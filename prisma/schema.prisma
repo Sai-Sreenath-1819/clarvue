@@ -1,0 +1,54 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Report {
+  id               String   @id @default(uuid())
+  slug             String   @unique
+  createdAt        DateTime @default(now())
+  
+  // Inputs
+  idea             String
+  industry         String
+  stage            String
+  targetCustomer   String
+  revenueModel     String
+  competitor       String
+  unfairAdvantage  String
+  whyYou           String
+  
+  // AI Outputs (Stored structured)
+  title            String
+  tagline          String
+  description      String
+  harshTruths      String   // JSON stringified array of strings
+  realOpportunities String  // JSON stringified array of strings
+  
+  // GTM Strategy
+  gtmChannel       String
+  gtmMessaging     String
+  gtmPricing       String
+  gtmBeachhead     String
+  
+  firstMove        String
+  clarityScore     Int
+  verdict          String
+  
+  // Score Breakdown
+  scoreMarket      Int
+  scoreExecution   Int
+  scoreTiming      Int
+  scoreDifferentiation Int
+  
+  whatToReadNext   String   // JSON stringified array of strings
+  
+  // Optional email capture
+  email            String?
+}
